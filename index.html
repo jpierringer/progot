@@ -158,7 +158,7 @@ day(x,mon){const t=String(x).trim().toLowerCase().replace(/^(sun|mon|tue|wed|thu
  if((m=t.match(/^([a-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4}|\d{2})$/))&&mi(m[1]))return ok(y(m[3]),mi(m[1]),+m[2]);if((m=t.match(/^(\d{1,2})[-\s]([a-z]{3,9})\.?[-\s,]+(\d{4}|\d{2})$/))&&mi(m[2]))return ok(y(m[3]),mi(m[2]),+m[1]);
  if(mon){if(m=t.match(/^(\d{4})[-/](\d{1,2})$/))return ok(+m[1],+m[2],1);if(m=t.match(/^(\d{1,2})[-/](\d{4})$/))return ok(+m[2],+m[1],1);if((m=t.match(/^([a-z]{3,9})\.?[-\s,']+(\d{4}|\d{2})$/))&&mi(m[1]))return ok(y(m[2]),mi(m[1]),1)}return null},
 guess(kind,head){const I=K.IM[kind],used=new Set(),m=head.map(()=>'');for(const pass of[0,1])for(const[f,l,al]of[...I.key,...I.f])if(!used.has(f)){const i=head.findIndex((h,i)=>!m[i]&&(pass?al.some(a=>K.norm(a)===K.norm(h)):K.norm(l)===K.norm(h)));if(i>=0){m[i]=f;used.add(f)}}return m},
-who(S,x){const k=v=>K.norm(v),t=k(x),c=String(x).split(','),alt=c.length===2?k(c[1]+c[0]):t,l=S.staff.filter(s=>k(s.name)===t||k(s.name)===alt);return l.length===1?l[0]:l.length?'many':null},
+who(S,x){const k=v=>K.norm(String(v).trim().replace(/(,\s*[A-Z][A-Za-z\/.-]{1,9})+$/,m=>/^(,\s*(PT|DPT|MPT|PTA|PT-M|OT|OTR|OTR\/L|OTD|MOT|COTA|COTA\/L|SLP|CCC|CCC-SLP|MS|MA|SLPA|PSR|HVA|LAT|ATC))+$/i.test(m)?'':m)),t=k(x),c=String(x).split(','),alt=c.length===2?k(c[1]+c[0]):t,l=S.staff.filter(s=>k(s.name)===t||k(s.name)===alt);return l.length===1?l[0]:l.length?'many':null},
 // Checks every row against what is already there. Nothing is changed here.
 check(S,kind,rows,map,o={}){const I=K.IM[kind],fs=I.f.filter(f=>map.includes(f[0])),at=(r,f)=>r[map.indexOf(f)]??'',seen=new Map(),lim=(o.today&&K.next(o.today,60))||'2100-01-01',out=[];for(const r of rows){const x={v:{},old:{},why:[],note:'',st:''},bad=m=>x.why.push(m);
  if(I.key.some(k=>/^(grand |clinic )?(total|totals|average|avg)s?$/i.test(at(r,k[0]).trim())))continue;
@@ -345,6 +345,7 @@ V.monthly=()=>{const {rows,sum}=M(),ks=MK();if(!S.months[U.mo])U.mo=ks.at(-1);co
  return['',b]};
 // ---------- version notes. Newest first: add an entry here for each release, and the header follows.
 const NOTES=[
+['0.10.1','2026-12-29','Import matches more names',['Names match with or without credentials after them, such as PT or OTR.']],
 ['0.10','2026-12-29','Import from a spreadsheet',['Enter numbers has an Import screen for weekly numbers, clinic totals, monthly numbers, and people and pay.','Paste cells or choose a CSV file, match the columns, and check every row before it is saved.','Blank cells leave what is already there. One Undo takes the whole import back out.']],
 ['0.9.1','2026-12-29','Clearer sign-up',['If an email already has an account, the app now says so.','You can ask for the confirmation email again.']],
 ['0.9','2026-12-29','Sign in, share a clinic, and icons',['Owners can invite people, and everyone sees the same numbers on every device.','Office staff can enter numbers without seeing pay, expenses or plans. Clinicians see only their own weekly report.','Changes made without a connection are kept and saved when you are back online.','Owners can see who changed what under Users.','You can still look around without signing in.','Buttons have icons. Settings and your account are at the top right.']],

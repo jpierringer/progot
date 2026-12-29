@@ -1,0 +1,21 @@
+{
+  "name": "Clinic scorecard",
+  "short_name": "Scorecard",
+  "description": "Weekly and monthly numbers for a therapy clinic",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#00463c",
+  "theme_color": "#00463c",
+  "icons": [
+    {"src": "icons/icon.svg", "type": "image/svg+xml", "sizes": "any"},
+    {"src": "icons/icon-192.png", "type": "image/png", "sizes": "192x192"},
+    {"src": "icons/icon-512.png", "type": "image/png", "sizes": "512x512"},
+    {"src": "icons/maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Enter this week", "url": "./#enter-week"},
+    {"name": "Weekly report", "url": "./#reports-week"},
+    {"name": "Plan", "url": "./#plan-pad"}
+  ]
+}

@@ -5,7 +5,7 @@ A prototype scorecard for a therapy clinic. It is a web app with no build step, 
 - **Reports:** overview, weekly report, compare clinicians, monthly report, bottom line
 - **Enter numbers:** weekly and monthly
 - **Plan:** a scratch pad for testing changes, including new hires, before committing them
-- **Setup:** people and pay, targets, budget, help and backup
+- **Settings:** people and pay, targets, budget, users, help and backup
 
 It opens with made-up sample numbers.
 
@@ -15,11 +15,14 @@ It opens with made-up sample numbers.
 - `manifest.webmanifest`: name, colors and icons used when it is installed
 - `sw.js`: lets it open without a connection
 - `icons/`: icons for phones, computers and the browser tab
+- `db/`: database tables and access rules, run once on a new Supabase project
 
-Keep these together. To install it, follow the steps in the app under Setup, Help and backup.
+Keep these together. To install it, follow the steps in the app under Settings, Help and backup.
 
 ## Good to know
 
-- Numbers are saved in the browser or installed app they are typed into. Nothing is sent anywhere, and nobody else can see them. Use the backup under Setup to move them.
+- Without signing in, numbers stay in the browser or installed app they are typed into.
+- After signing in, numbers are saved to the clinic's shared database. Joining is by invite only. Owners see everything, office staff never see pay or expenses, and clinicians see only their own weekly report.
+- The key in `index.html` is Supabase's publishable key, which is meant to be public. The access rules in `db/` protect the data. Never commit a secret key or an invite link.
 - Enter totals only, never patient names.
 - Don't commit real clinic data, backups or staff names to this repository.

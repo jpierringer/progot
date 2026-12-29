@@ -3,7 +3,7 @@
 A prototype scorecard for a therapy clinic. It is a web app with no build step, and it can be installed on phones and computers.
 
 - **Reports:** overview, weekly report, compare clinicians, monthly report, bottom line
-- **Enter numbers:** weekly and monthly
+- **Enter numbers:** weekly and monthly, by hand or imported from a spreadsheet
 - **Plan:** a scratch pad for testing changes, including new hires, before committing them
 - **Settings:** people and pay, targets, budget, users, help and backup
 
